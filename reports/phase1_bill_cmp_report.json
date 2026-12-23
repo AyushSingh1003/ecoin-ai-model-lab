@@ -1,0 +1,36 @@
+{
+  "input_dir": "C:\\Users\\Admin\\Documents\\GitHub\\hospital_ai\\writable\\_drive_bill_cmp",
+  "total_case_folders": 0,
+  "total_pdf_files": 23,
+  "zero_byte_pdfs": 0,
+  "invalid_header_pdfs": 0,
+  "readable_pdfs": 23,
+  "selectable_text_pdfs": 1,
+  "ocr_required_pdfs": 22,
+  "mixed_or_unknown_pdfs": 0,
+  "duplicate_pdf_groups": 0,
+  "duplicate_extra_pdf_files": 0,
+  "total_png_files": 0,
+  "meta_json_count": 0,
+  "classification_json_count": 0,
+  "admission_done_json_count": 0,
+  "bill_truth_json_count": 23,
+  "zero_byte_json_count": 0,
+  "corrupt_json_count": 0,
+  "valid_bill_amount_count": 23,
+  "missing_or_zero_bill_amount_count": 0,
+  "bill_amount_min": 71101.0,
+  "bill_amount_median": 109427.0,
+  "bill_amount_max": 242115.0,
+  "explicit_billing_mode_labels": 0,
+  "amount_type_counts": {
+    "unspecified_bill_truth": 23
+  },
+  "page_category_counts": {},
+  "external_eval_cases": 0,
+  "verified_id_overlap_count": 0,
+  "issues": [
+    "Bill truth JSON files do not contain explicit package vs open_billing labels; label alignment from verified ECOIN admission records or rate-card reconciliation is required.",
+    "External 115-case evaluation dataset not yet loaded; overlap check pending."
+  ]
+}

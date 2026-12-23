@@ -1,0 +1,32 @@
+# Core data & ML
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+xgboost>=2.0.0
+scipy>=1.13.0
+joblib>=1.4.0
+
+# PDF & OCR inspection / extraction
+pymupdf>=1.24.0
+pdfplumber>=0.11.0
+pypdfium2>=4.30.0
+Pillow>=10.3.0
+pytesseract>=0.3.10
+rapidocr-onnxruntime>=1.4.0
+
+# Schemas, config & reporting
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+PyYAML>=6.0.1
+openpyxl>=3.1.2
+
+# Experiment tracking, dashboard & serving API
+mlflow>=2.14.0
+streamlit>=1.36.0
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+httpx2>=0.18.0
+
+# Testing
+pytest>=8.2.0

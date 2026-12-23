@@ -1,0 +1,9 @@
+[project]
+name = "ecoin-ai-model-lab"
+version = "0.1.0"
+description = "Independent AI/ML development, pricing, and evaluation lab for ECOIN"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,33 @@
+{
+  "input_dir": "C:\\Users\\Admin\\Desktop\\Patient_Documents",
+  "total_case_folders": 105,
+  "total_pdf_files": 312,
+  "zero_byte_pdfs": 0,
+  "invalid_header_pdfs": 0,
+  "readable_pdfs": 312,
+  "selectable_text_pdfs": 0,
+  "ocr_required_pdfs": 312,
+  "mixed_or_unknown_pdfs": 0,
+  "duplicate_pdf_groups": 0,
+  "duplicate_extra_pdf_files": 0,
+  "total_png_files": 0,
+  "meta_json_count": 0,
+  "classification_json_count": 0,
+  "admission_done_json_count": 0,
+  "bill_truth_json_count": 0,
+  "zero_byte_json_count": 0,
+  "corrupt_json_count": 0,
+  "valid_bill_amount_count": 0,
+  "missing_or_zero_bill_amount_count": 0,
+  "bill_amount_min": null,
+  "bill_amount_median": null,
+  "bill_amount_max": null,
+  "explicit_billing_mode_labels": 0,
+  "amount_type_counts": {},
+  "page_category_counts": {},
+  "external_eval_cases": 0,
+  "verified_id_overlap_count": 0,
+  "issues": [
+    "External 115-case evaluation dataset not yet loaded; overlap check pending."
+  ]
+}

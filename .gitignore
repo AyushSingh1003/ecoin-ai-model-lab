@@ -1,0 +1,40 @@
+# Never commit patient documents, PII/PHI, credentials, or model binaries
+.env
+.env.*
+!.env.example
+
+# Python & environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Raw & processed patient datasets (PHI/PII)
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+data/external_evaluation/**
+!data/external_evaluation/.gitkeep
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.xlsx
+*.xls
+
+# Trained model weights & experiment tracking artifacts
+models/artifacts/**
+experiments/mlruns/**
+*.joblib
+*.pkl
+*.pt
+*.safetensors
+*.db
+*.sqlite
+*.sqlite3
+logs/

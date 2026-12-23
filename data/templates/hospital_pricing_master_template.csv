@@ -1,0 +1,5 @@
+hospital_id,price_slug,row_type,specialty,sl_no,ppn_code,procedure_name,inclusions,exclusions,grade_label,fee_particular,rate_multi_sharing,rate_twin_sharing,rate_single_ac,rate_deluxe_ac,rate_note,remarks,status
+1,standard_price,ppn_package,General Surgery,1,PPN_GS_001,Laparoscopic Cholecystectomy,Standard room + OT + surgeon + anesthetist + routine consumables,Implants / high-end mesh / ICU >1 day,,,65000,75000,90000,105000,,Template example row - replace with approved hospital rate card,1
+1,standard_price,grade_fee,General Surgery,2,,Open / Complex Abdominal Procedure,,,Grade 4 Major,Total,55000,65000,80000,95000,,Template example row - replace with approved hospital rate card,1
+1,standard_price,hospital_fee,Hospital Stay,3,,,Room Rent per day,,,,2500,3500,5500,7500,,Template example row - replace with approved hospital rate card,1
+1,standard_price,hospital_fee,Critical Care,4,,,ICU Charges per day,,,,8500,8500,10000,12000,,Template example row - replace with approved hospital rate card,1

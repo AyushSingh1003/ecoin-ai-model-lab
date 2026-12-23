@@ -1,0 +1,39 @@
+project:
+  name: ecoin-ai-model-lab
+  version: 0.1.0
+  random_seed: 42
+
+paths:
+  raw_historical_dir: data/raw/historical
+  processed_dir: data/processed
+  external_eval_dir: data/external_evaluation
+  templates_dir: data/templates
+  synthetic_dir: data/synthetic
+  reports_dir: reports
+  models_dir: models/artifacts
+
+pdf_inspection:
+  min_selectable_chars_per_page: 40
+  ocr_dpi: 200
+  max_sample_pages_for_quick_scan: 10
+
+classification:
+  labels:
+    - package_billing
+    - open_billing
+  review_confidence_threshold: 0.70
+  test_size: 0.20
+  val_size: 0.15
+
+estimation:
+  amount_types:
+    - initial_estimate
+    - preauthorisation_amount
+    - final_invoice
+  target_amount_type: final_invoice
+  tolerances_pct: [5, 10, 20]
+
+privacy:
+  mask_patient_names: true
+  mask_phone_aadhaar_pan: true
+  hash_algorithm: sha256

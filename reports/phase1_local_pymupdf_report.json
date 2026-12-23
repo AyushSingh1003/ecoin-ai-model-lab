@@ -1,0 +1,44 @@
+{
+  "input_dir": "C:\\Users\\Admin\\Documents\\GitHub\\hospital_ai\\writable\\_drive_dl",
+  "total_case_folders": 100,
+  "total_pdf_files": 606,
+  "zero_byte_pdfs": 98,
+  "invalid_header_pdfs": 0,
+  "readable_pdfs": 508,
+  "selectable_text_pdfs": 18,
+  "ocr_required_pdfs": 490,
+  "mixed_or_unknown_pdfs": 0,
+  "duplicate_pdf_groups": 0,
+  "duplicate_extra_pdf_files": 0,
+  "total_png_files": 97,
+  "meta_json_count": 92,
+  "classification_json_count": 70,
+  "admission_done_json_count": 74,
+  "bill_truth_json_count": 73,
+  "zero_byte_json_count": 16,
+  "corrupt_json_count": 0,
+  "valid_bill_amount_count": 73,
+  "missing_or_zero_bill_amount_count": 0,
+  "bill_amount_min": 33000.0,
+  "bill_amount_median": 105052.0,
+  "bill_amount_max": 329104.0,
+  "explicit_billing_mode_labels": 0,
+  "amount_type_counts": {
+    "unspecified_bill_truth": 73
+  },
+  "page_category_counts": {
+    "treatment_doc": 430,
+    "skip": 383,
+    "policy": 90,
+    "aadhar": 137,
+    "pan": 81
+  },
+  "external_eval_cases": 0,
+  "verified_id_overlap_count": 0,
+  "issues": [
+    "Found 98 zero-byte PDF files requiring re-download or exclusion.",
+    "Found 16 zero-byte JSON files requiring exclusion.",
+    "Bill truth JSON files do not contain explicit package vs open_billing labels; label alignment from verified ECOIN admission records or rate-card reconciliation is required.",
+    "External 115-case evaluation dataset not yet loaded; overlap check pending."
+  ]
+}

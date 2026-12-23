@@ -1,0 +1,20 @@
+{
+  "_comment": "Template for deterministic hospital billing rules. Mark status='template_incomplete' until approved hospital rules are loaded.",
+  "status": "template_incomplete",
+  "multiple_procedure_percentages": [100, 50, 25],
+  "room_categories": ["multi_sharing", "twin_sharing", "single_ac", "deluxe_ac"],
+  "default_discount_pct": 0.0,
+  "tax_rules": {
+    "gst_exempt_healthcare": true,
+    "consumable_tax_pct": 0.0
+  },
+  "open_billing_insurer_slugs": ["star_health"],
+  "complex_case_triggers": [
+    "icu_admission",
+    "ventilator",
+    "septicemia",
+    "shock",
+    "redo_surgery",
+    "multi_organ_comorbidity"
+  ]
+}
