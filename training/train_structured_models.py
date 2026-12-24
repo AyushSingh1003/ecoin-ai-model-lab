@@ -402,14 +402,29 @@ def build_structured_dataset(
                 })
 
     # Prefer true Day-1 Pre-Auth -> Final Bill pairs before Final-Bill-only rows
-    paired_path = Path(r"D:\ecoin-stack\tmp\open_bench\paired_preauth_extracted.json")
-    if paired_path.exists():
+    paired_sources = [
+        (Path(r"D:\ecoin-stack\tmp\open_bench\paired_preauth_extracted.json"), "paired_preauth_bill", "pair", False),
+        (Path(r"D:\ecoin-stack\tmp\open_bench\new_desktop_paired_extracted.json"), "desktop_new_2025_paired", "dnew", True),
+        (Path(r"D:\ecoin-stack\tmp\open_bench\batch_next_100_extracted.json"), "batch_next_100_paired", "b100", False),
+    ]
+    seen_case_sigs: set = set()
+    for paired_path, paired_source, uid_prefix, allow_distinct_diag in paired_sources:
+        if not paired_path.exists():
+            continue
         paired_map = json.loads(paired_path.read_text(encoding="utf-8-sig"))
         for pt_key, entry in sorted(paired_map.items()):
             pre = entry.get("preauth") or {}
             bill = entry.get("bill") or {}
             clean_name = _norm_patient(str(bill.get("patient_name") or pre.get("patient_name") or re.split(r"[\\|]", pt_key)[-1]))
-            if not clean_name or clean_name in seen_patients or _is_holdout_patient(clean_name):
+            canon_name = re.sub(r"^(?:mr|mrs|ms|miss|mm|dr|master|baby)\s+", "", clean_name).strip() or clean_name
+            diag_raw = str(pre.get("diagnosis") or bill.get("diagnosis") or "").strip()
+            diag_sig = re.sub(r"[^a-z0-9]+", " ", diag_raw.lower()).strip()[:40]
+            if not clean_name or _is_holdout_patient(clean_name) or _is_holdout_patient(canon_name):
+                continue
+            if allow_distinct_diag:
+                if (canon_name, diag_sig) in seen_case_sigs:
+                    continue
+            elif clean_name in seen_patients:
                 continue
             ops = bill.get("billed_operations") or []
             consults = bill.get("consultation_lines") or []
@@ -431,7 +446,6 @@ def build_structured_dataset(
                     pre_procs = [p for p in pre_procs if p]
 
             proc_txt = redact_text_pii(" | ".join(pre_procs) if pre_procs else "conservative medical management")
-            diag_raw = str(pre.get("diagnosis") or bill.get("diagnosis") or "").strip()
             diag_txt = redact_text_pii(diag_raw)
             comorbs = [str(c).strip() for c in (pre.get("comorbidities") or []) if str(c).strip()]
             comorb_txt = redact_text_pii(" | ".join(comorbs))
@@ -453,10 +467,11 @@ def build_structured_dataset(
             raw_age = pre.get("age")
             age_val = float(raw_age) if raw_age not in (None, "") and 0 < float(raw_age) < 115 else np.nan
             seen_patients.add(clean_name)
+            seen_case_sigs.add((canon_name, diag_sig))
             records.append({
-                "case_uid": mask_identifier(f"pair_{pt_key}", "CASE"),
-                "patient_group_id": mask_identifier(clean_name, "PT"),
-                "source": "paired_preauth_bill",
+                "case_uid": mask_identifier(f"{uid_prefix}_{pt_key}", "CASE"),
+                "patient_group_id": mask_identifier(canon_name, "PT"),
+                "source": paired_source,
                 "tpa_slug": slug,
                 "procedures_text": proc_txt,
                 "diagnosis_text": diag_txt,
